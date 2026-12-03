@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Focus Hours",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minimum_chrome_version": "120",
   "description": "Block Instagram and Monkeytype and keep YouTube for learning during your work hours.",
   "permissions": ["alarms", "storage", "declarativeNetRequestWithHostAccess", "scripting"],
@@ -20,6 +20,11 @@
     "matches": ["*://*.youtube.com/*"],
     "js": ["rules.js", "youtube.js"],
     "css": ["youtube.css"],
+    "run_at": "document_start"
+  }, {
+    "matches": ["*://*.monkeytype.com/*"],
+    "js": ["rules.js", "monkeytype.js"],
+    "css": ["monkeytype.css"],
     "run_at": "document_start"
   }],
   "web_accessible_resources": [{

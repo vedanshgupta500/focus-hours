@@ -1,0 +1,4 @@
+/* Keep cached pages out of view until the saved schedule is checked. */
+html:not([data-focus-hours-monkeytype="available"]) {
+  visibility: hidden !important;
+}
