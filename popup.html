@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus Hours</title>
+  <link rel="stylesheet" href="ui.css">
+  <script src="rules.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body class="popup">
+  <main>
+    <header>
+      <h1>Focus Hours</h1>
+      <span class="pill" id="state">Loading</span>
+    </header>
+    <p class="summary" id="summary" aria-live="polite"></p>
+    <div class="controls">
+      <button id="toggle" type="button" disabled>Focus controls</button>
+      <button id="automatic" type="button" class="secondary" hidden>Use schedule</button>
+      <a class="button secondary" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <form id="settings">
+      <fieldset>
+        <legend>Daily schedule</legend>
+        <div class="times">
+          <label>Starts<input id="start" type="time" required></label>
+          <label>Ends<input id="end" type="time" required></label>
+        </div>
+        <p class="hint">Uses the computer’s local time.</p>
+      </fieldset>
+      <label for="topics">Work topics</label>
+      <textarea id="topics" maxlength="1500" rows="2" placeholder="React, electronics, linear algebra" aria-describedby="topics-hint"></textarea>
+      <p class="hint" id="topics-hint">Optional. Use commas or new lines. These topics can be searched on their own.</p>
+      <label class="check"><input id="require-topic" type="checkbox"> Require a work topic in every search</label>
+      <div class="save-row">
+        <button id="save" type="submit" disabled>Save settings</button>
+        <span id="notice" role="status"></span>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

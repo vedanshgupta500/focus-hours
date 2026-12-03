@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Hours",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "description": "Block Instagram and Monkeytype and keep YouTube for learning during your work hours.",
+  "permissions": ["alarms", "storage", "declarativeNetRequestWithHostAccess", "scripting"],
+  "host_permissions": [
+    "*://*.instagram.com/*",
+    "*://*.instagr.am/*",
+    "*://*.monkeytype.com/*",
+    "*://*.youtube.com/*",
+    "*://*.youtubekids.com/*",
+    "*://*.youtube-nocookie.com/*"
+  ],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "Focus Hours", "default_popup": "popup.html"},
+  "icons": {"16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png"},
+  "content_scripts": [{
+    "matches": ["*://*.youtube.com/*"],
+    "js": ["rules.js", "youtube.js"],
+    "css": ["youtube.css"],
+    "run_at": "document_start"
+  }],
+  "web_accessible_resources": [{
+    "resources": ["blocked.html"],
+    "matches": ["<all_urls>"]
+  }]
+}

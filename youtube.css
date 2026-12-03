@@ -1,0 +1,21 @@
+/* Wait for the local schedule before showing YouTube. */
+html:not([data-focus-hours]) body,
+html[data-focus-hours="gate"] body > :not(focus-hours-panel) {
+  visibility: hidden !important;
+}
+
+html[data-focus-hours="watch"] {
+  --ytd-masthead-height: 68px !important;
+}
+
+html[data-focus-hours="watch"] :is(
+  ytd-masthead, ytm-mobile-topbar-renderer, #secondary, #related, #comments, #chat,
+  #merch-shelf, #playlist, #panels, ytd-guide-renderer, ytd-mini-guide-renderer,
+  ytd-miniplayer, ytd-popup-container, ytm-item-section-renderer, ytm-engagement-panel,
+  ytm-watch-next-secondary-results-renderer, ytm-slim-owner-renderer, ytm-pivot-bar-renderer,
+  .ytp-endscreen-content, .ytp-ce-element, .ytp-autonav-endscreen, .ytp-pause-overlay,
+  .ytp-next-button, .ytp-cards-button, .ytp-miniplayer-button,
+  .ytp-suggested-action, .ytp-autonav-toggle-button-container
+) {
+  display: none !important;
+}

@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light;
+  color: #192e26;
+  background: #edf2ea;
+  font: 14px/1.5 system-ui, sans-serif;
+  --accent: #205d49;
+  --muted: #465b50;
+  --line: #c4d5c9;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+.popup { width: 350px; }
+main { padding: 20px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 25px; letter-spacing: -.035em; line-height: 1.1; }
+.summary { margin-top: 9px; color: var(--muted); }
+.pill { padding: 4px 9px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap;
+  background: #e0e9e1; color: #34493d; }
+.pill[data-active="true"] { background: #cce6d7; color: #164b38; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; }
+button, .button { min-height: 38px; padding: 8px 12px; display: inline-grid; place-items: center;
+  border: 1px solid transparent; border-radius: 8px; font: inherit; font-weight: 680;
+  color: #fff; background: var(--accent); cursor: pointer; text-decoration: none; }
+button:hover, .button:hover { background: #174936; }
+button:disabled { opacity: .6; cursor: wait; }
+.secondary { background: transparent; border-color: #a9bfb1; color: #234a39; }
+.secondary:hover { background: #deebe1; }
+[hidden] { display: none !important; }
+form { border-top: 1px solid var(--line); padding-top: 14px; }
+fieldset { border: 0; margin: 0 0 14px; padding: 0; }
+legend { font-weight: 730; padding: 0; margin-bottom: 7px; }
+.times { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+label { display: block; font-weight: 620; }
+input, textarea { display: block; width: 100%; margin-top: 4px; padding: 8px 9px;
+  border-radius: 7px; border: 1px solid #a9bfb1; background: #fafcf9; color: #192e26; font: inherit; }
+textarea { min-height: 63px; resize: vertical; }
+.hint { display: block; color: var(--muted); font-size: 12px; margin-top: 5px; }
+.check { display: flex; align-items: center; gap: 7px; margin-top: 9px; }
+.check input { width: auto; margin: 0; accent-color: var(--accent); }
+.save-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+#notice { color: var(--muted); font-size: 12px; }
+:focus-visible { outline: 3px solid #37836b; outline-offset: 2px; }
+.blocked main { max-width: 650px; margin: min(13vh, 110px) auto 0; padding: 28px; }
+.blocked h1 { font-size: clamp(32px, 6vw, 56px); }
+.blocked .brand { color: var(--accent); font-weight: 750; margin-bottom: 10px; }
+.blocked .controls { margin-top: 24px; }
+@media (max-width: 350px) { .popup { width: 310px; } }
